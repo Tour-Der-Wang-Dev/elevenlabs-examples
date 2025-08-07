@@ -1,21 +1,23 @@
-import { ReactNode } from 'react'
-import { Header } from './Header'
+import { ReactNode } from "react";
+import { Header } from "./Header";
 
 interface LayoutProps {
-  children: ReactNode
-  activeSection: string
-  onSectionChange: (section: string) => void
+  children: ReactNode;
+  activeSection: string;
+  onSectionChange: (section: string) => void;
 }
 
-export function Layout({ children, activeSection, onSectionChange }: LayoutProps) {
+export function Layout({
+  children,
+  activeSection,
+  onSectionChange,
+}: LayoutProps) {
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 to-slate-100 dark:from-slate-900 dark:to-slate-800">
       <Header activeSection={activeSection} onSectionChange={onSectionChange} />
-      
+
       <main className="container mx-auto px-4 py-8">
-        <div className="animate-fade-in">
-          {children}
-        </div>
+        <div className="animate-fade-in">{children}</div>
       </main>
 
       {/* Background Pattern */}
@@ -25,5 +27,5 @@ export function Layout({ children, activeSection, onSectionChange }: LayoutProps
         <div className="absolute top-1/2 left-1/2 h-64 w-64 -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary/3 blur-3xl" />
       </div>
     </div>
-  )
+  );
 }

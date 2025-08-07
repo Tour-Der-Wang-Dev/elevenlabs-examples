@@ -1,9 +1,15 @@
-import { useState } from 'react'
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/Card'
-import { Button } from '@/components/ui/Button'
-import { 
-  Users, 
-  MessageSquare, 
+import { useState } from "react";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/Card";
+import { Button } from "@/components/ui/Button";
+import {
+  Users,
+  MessageSquare,
   Share2,
   GitBranch,
   Clock,
@@ -18,161 +24,164 @@ import {
   Filter,
   Video,
   FileText,
-  Headphones
-} from 'lucide-react'
-import { formatNumber } from '@/lib/utils'
+  Headphones,
+} from "lucide-react";
+import { formatNumber } from "@/lib/utils";
 
 const projects = [
   {
-    id: 'podcast-ai',
-    title: 'AI Podcast Generator',
-    description: 'Collaborative project to create an AI-powered podcast generation tool with multiple voice actors',
-    category: 'AI',
+    id: "podcast-ai",
+    title: "AI Podcast Generator",
+    description:
+      "Collaborative project to create an AI-powered podcast generation tool with multiple voice actors",
+    category: "AI",
     collaborators: 8,
     discussions: 23,
     stars: 156,
     views: 2400,
-    lastActivity: '2 hours ago',
-    author: 'Sarah Chen',
-    status: 'active',
-    tags: ['podcast', 'ai', 'collaboration'],
-    progress: 75
+    lastActivity: "2 hours ago",
+    author: "Sarah Chen",
+    status: "active",
+    tags: ["podcast", "ai", "collaboration"],
+    progress: 75,
   },
   {
-    id: 'multilingual-dubbing',
-    title: 'Open Source Dubbing Engine',
-    description: 'Community-driven dubbing engine supporting 50+ languages with voice matching technology',
-    category: 'Dubbing',
+    id: "multilingual-dubbing",
+    title: "Open Source Dubbing Engine",
+    description:
+      "Community-driven dubbing engine supporting 50+ languages with voice matching technology",
+    category: "Dubbing",
     collaborators: 15,
     discussions: 45,
     stars: 289,
     views: 5600,
-    lastActivity: '1 hour ago',
-    author: 'Alex Rodriguez',
-    status: 'active',
-    tags: ['dubbing', 'open-source', 'multilingual'],
-    progress: 60
+    lastActivity: "1 hour ago",
+    author: "Alex Rodriguez",
+    status: "active",
+    tags: ["dubbing", "open-source", "multilingual"],
+    progress: 60,
   },
   {
-    id: 'voice-effects-library',
-    title: 'Community Voice Effects',
-    description: 'Shared library of voice effects and filters created by the community',
-    category: 'Effects',
+    id: "voice-effects-library",
+    title: "Community Voice Effects",
+    description:
+      "Shared library of voice effects and filters created by the community",
+    category: "Effects",
     collaborators: 24,
     discussions: 67,
     stars: 423,
     views: 8900,
-    lastActivity: '30 minutes ago',
-    author: 'VoiceTech Community',
-    status: 'active',
-    tags: ['effects', 'library', 'community'],
-    progress: 85
+    lastActivity: "30 minutes ago",
+    author: "VoiceTech Community",
+    status: "active",
+    tags: ["effects", "library", "community"],
+    progress: 85,
   },
   {
-    id: 'accessibility-tools',
-    title: 'Accessibility Voice Tools',
-    description: 'Voice tools designed to improve accessibility for users with disabilities',
-    category: 'Accessibility',
+    id: "accessibility-tools",
+    title: "Accessibility Voice Tools",
+    description:
+      "Voice tools designed to improve accessibility for users with disabilities",
+    category: "Accessibility",
     collaborators: 12,
     discussions: 31,
     stars: 178,
     views: 3200,
-    lastActivity: '4 hours ago',
-    author: 'Maria Santos',
-    status: 'seeking-help',
-    tags: ['accessibility', 'tools', 'community'],
-    progress: 40
+    lastActivity: "4 hours ago",
+    author: "Maria Santos",
+    status: "seeking-help",
+    tags: ["accessibility", "tools", "community"],
+    progress: 40,
   },
-]
+];
 
 const discussions = [
   {
-    id: 'best-practices',
-    title: 'Best Practices for Voice Model Training',
-    author: 'Dr. Emily Watson',
+    id: "best-practices",
+    title: "Best Practices for Voice Model Training",
+    author: "Dr. Emily Watson",
     replies: 34,
     views: 1250,
-    category: 'AI Training',
-    lastReply: '1 hour ago',
+    category: "AI Training",
+    lastReply: "1 hour ago",
     pinned: true,
-    tags: ['training', 'best-practices', 'ai']
+    tags: ["training", "best-practices", "ai"],
   },
   {
-    id: 'performance-optimization',
-    title: 'Performance Optimization Tips for Real-time Voice Processing',
-    author: 'David Kim',
+    id: "performance-optimization",
+    title: "Performance Optimization Tips for Real-time Voice Processing",
+    author: "David Kim",
     replies: 28,
     views: 890,
-    category: 'Performance',
-    lastReply: '3 hours ago',
+    category: "Performance",
+    lastReply: "3 hours ago",
     pinned: false,
-    tags: ['performance', 'real-time', 'optimization']
+    tags: ["performance", "real-time", "optimization"],
   },
   {
-    id: 'api-integration',
-    title: 'API Integration Challenges and Solutions',
-    author: 'Lisa Park',
+    id: "api-integration",
+    title: "API Integration Challenges and Solutions",
+    author: "Lisa Park",
     replies: 42,
     views: 1560,
-    category: 'Development',
-    lastReply: '2 hours ago',
+    category: "Development",
+    lastReply: "2 hours ago",
     pinned: false,
-    tags: ['api', 'integration', 'development']
+    tags: ["api", "integration", "development"],
   },
-]
+];
 
 const upcomingEvents = [
   {
-    id: 'voice-tech-meetup',
-    title: 'Voice Technology Meetup',
-    date: '2024-02-15',
-    time: '7:00 PM EST',
-    type: 'Online',
+    id: "voice-tech-meetup",
+    title: "Voice Technology Meetup",
+    date: "2024-02-15",
+    time: "7:00 PM EST",
+    type: "Online",
     attendees: 156,
-    description: 'Monthly meetup to discuss latest voice technology trends'
+    description: "Monthly meetup to discuss latest voice technology trends",
   },
   {
-    id: 'ai-workshop',
-    title: 'AI Voice Model Training Workshop',
-    date: '2024-02-20',
-    time: '2:00 PM EST',
-    type: 'Hybrid',
+    id: "ai-workshop",
+    title: "AI Voice Model Training Workshop",
+    date: "2024-02-20",
+    time: "2:00 PM EST",
+    type: "Hybrid",
     attendees: 89,
-    description: 'Hands-on workshop for training custom voice models'
+    description: "Hands-on workshop for training custom voice models",
   },
-]
+];
 
 export function CollaborationSection() {
-  const [activeTab, setActiveTab] = useState('projects')
-  const [searchQuery, setSearchQuery] = useState('')
+  const [activeTab, setActiveTab] = useState("projects");
+  const [searchQuery, setSearchQuery] = useState("");
 
   const tabs = [
-    { id: 'projects', label: 'Projects', icon: GitBranch },
-    { id: 'discussions', label: 'Discussions', icon: MessageSquare },
-    { id: 'events', label: 'Events', icon: Calendar },
-  ]
+    { id: "projects", label: "Projects", icon: GitBranch },
+    { id: "discussions", label: "Discussions", icon: MessageSquare },
+    { id: "events", label: "Events", icon: Calendar },
+  ];
 
   return (
     <div className="space-y-8">
       {/* Header */}
       <div className="text-center space-y-4">
-        <h1 className="text-4xl font-bold text-gradient">
-          Collaboration Hub
-        </h1>
+        <h1 className="text-4xl font-bold text-gradient">Collaboration Hub</h1>
         <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-          Connect with developers, share projects, and build the future of voice technology together
+          Connect with developers, share projects, and build the future of voice
+          technology together
         </p>
       </div>
 
       {/* Quick Stats */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
         {[
-          { label: 'Active Projects', value: 47, icon: GitBranch },
-          { label: 'Community Members', value: 1234, icon: Users },
-          { label: 'Discussions', value: 289, icon: MessageSquare },
-          { label: 'Contributions', value: 567, icon: Star },
+          { label: "Active Projects", value: 47, icon: GitBranch },
+          { label: "Community Members", value: 1234, icon: Users },
+          { label: "Discussions", value: 289, icon: MessageSquare },
+          { label: "Contributions", value: 567, icon: Star },
         ].map((stat, index) => {
-          const Icon = stat.icon
+          const Icon = stat.icon;
           return (
             <Card key={index}>
               <CardContent className="p-6 text-center">
@@ -181,14 +190,14 @@ export function CollaborationSection() {
                 <p className="text-sm text-muted-foreground">{stat.label}</p>
               </CardContent>
             </Card>
-          )
+          );
         })}
       </div>
 
       {/* Navigation Tabs */}
       <div className="flex flex-wrap gap-2">
-        {tabs.map((tab) => {
-          const Icon = tab.icon
+        {tabs.map(tab => {
+          const Icon = tab.icon;
           return (
             <Button
               key={tab.id}
@@ -199,7 +208,7 @@ export function CollaborationSection() {
               <Icon className="h-4 w-4" />
               <span>{tab.label}</span>
             </Button>
-          )
+          );
         })}
       </div>
 
@@ -212,7 +221,7 @@ export function CollaborationSection() {
             placeholder={`Search ${activeTab}...`}
             className="w-full pl-10 pr-4 py-2 border rounded-lg bg-background"
             value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
+            onChange={e => setSearchQuery(e.target.value)}
           />
         </div>
         <Button variant="outline">
@@ -226,29 +235,35 @@ export function CollaborationSection() {
       </div>
 
       {/* Content based on active tab */}
-      {activeTab === 'projects' && (
+      {activeTab === "projects" && (
         <div className="space-y-6">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            {projects.map((project) => (
+            {projects.map(project => (
               <Card key={project.id} className="card-hover cursor-pointer">
                 <CardHeader>
                   <div className="flex items-start justify-between">
                     <div className="space-y-2">
                       <div className="flex items-center space-x-2">
-                        <CardTitle className="text-lg">{project.title}</CardTitle>
-                        <span className={`text-xs px-2 py-1 rounded-full ${
-                          project.status === 'active' ? 'bg-green-100 text-green-800' :
-                          project.status === 'seeking-help' ? 'bg-yellow-100 text-yellow-800' :
-                          'bg-gray-100 text-gray-800'
-                        }`}>
-                          {project.status.replace('-', ' ')}
+                        <CardTitle className="text-lg">
+                          {project.title}
+                        </CardTitle>
+                        <span
+                          className={`text-xs px-2 py-1 rounded-full ${
+                            project.status === "active"
+                              ? "bg-green-100 text-green-800"
+                              : project.status === "seeking-help"
+                                ? "bg-yellow-100 text-yellow-800"
+                                : "bg-gray-100 text-gray-800"
+                          }`}
+                        >
+                          {project.status.replace("-", " ")}
                         </span>
                       </div>
                       <CardDescription>{project.description}</CardDescription>
                     </div>
                   </div>
                 </CardHeader>
-                
+
                 <CardContent className="space-y-4">
                   {/* Progress Bar */}
                   <div className="space-y-2">
@@ -257,8 +272,8 @@ export function CollaborationSection() {
                       <span>{project.progress}%</span>
                     </div>
                     <div className="w-full bg-gray-200 rounded-full h-2">
-                      <div 
-                        className="bg-primary h-2 rounded-full transition-all duration-300" 
+                      <div
+                        className="bg-primary h-2 rounded-full transition-all duration-300"
                         style={{ width: `${project.progress}%` }}
                       ></div>
                     </div>
@@ -313,9 +328,7 @@ export function CollaborationSection() {
                       <Button size="sm" variant="outline">
                         <Share2 className="h-3 w-3" />
                       </Button>
-                      <Button size="sm">
-                        Join Project
-                      </Button>
+                      <Button size="sm">Join Project</Button>
                     </div>
                   </div>
                 </CardContent>
@@ -325,10 +338,10 @@ export function CollaborationSection() {
         </div>
       )}
 
-      {activeTab === 'discussions' && (
+      {activeTab === "discussions" && (
         <div className="space-y-6">
           <div className="space-y-4">
-            {discussions.map((discussion) => (
+            {discussions.map(discussion => (
               <Card key={discussion.id} className="card-hover cursor-pointer">
                 <CardContent className="p-6">
                   <div className="flex items-start justify-between">
@@ -341,7 +354,7 @@ export function CollaborationSection() {
                         )}
                         <h3 className="font-semibold">{discussion.title}</h3>
                       </div>
-                      
+
                       <div className="flex items-center space-x-4 text-sm text-muted-foreground">
                         <div className="flex items-center space-x-1">
                           <User className="h-3 w-3" />
@@ -386,10 +399,10 @@ export function CollaborationSection() {
         </div>
       )}
 
-      {activeTab === 'events' && (
+      {activeTab === "events" && (
         <div className="space-y-6">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            {upcomingEvents.map((event) => (
+            {upcomingEvents.map(event => (
               <Card key={event.id} className="card-hover">
                 <CardHeader>
                   <CardTitle className="flex items-center">
@@ -402,7 +415,9 @@ export function CollaborationSection() {
                   <div className="space-y-2">
                     <div className="flex items-center justify-between text-sm">
                       <span>Date & Time</span>
-                      <span className="font-medium">{event.date} at {event.time}</span>
+                      <span className="font-medium">
+                        {event.date} at {event.time}
+                      </span>
                     </div>
                     <div className="flex items-center justify-between text-sm">
                       <span>Format</span>
@@ -413,13 +428,13 @@ export function CollaborationSection() {
                     </div>
                     <div className="flex items-center justify-between text-sm">
                       <span>Attendees</span>
-                      <span className="font-medium">{event.attendees} registered</span>
+                      <span className="font-medium">
+                        {event.attendees} registered
+                      </span>
                     </div>
                   </div>
-                  
-                  <Button className="w-full">
-                    Register for Event
-                  </Button>
+
+                  <Button className="w-full">Register for Event</Button>
                 </CardContent>
               </Card>
             ))}
@@ -476,5 +491,5 @@ export function CollaborationSection() {
         </CardContent>
       </Card>
     </div>
-  )
+  );
 }

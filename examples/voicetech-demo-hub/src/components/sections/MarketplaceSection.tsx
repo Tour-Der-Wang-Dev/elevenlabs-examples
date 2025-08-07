@@ -1,9 +1,15 @@
-import { useState } from 'react'
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/Card'
-import { Button } from '@/components/ui/Button'
-import { 
-  ShoppingBag, 
-  Star, 
+import { useState } from "react";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/Card";
+import { Button } from "@/components/ui/Button";
+import {
+  ShoppingBag,
+  Star,
   Download,
   Heart,
   Filter,
@@ -15,164 +21,170 @@ import {
   Zap,
   Crown,
   Verified,
-  TrendingUp
-} from 'lucide-react'
-import { formatNumber } from '@/lib/utils'
+  TrendingUp,
+} from "lucide-react";
+import { formatNumber } from "@/lib/utils";
 
 const categories = [
-  { id: 'all', label: 'All Plugins', count: 47 },
-  { id: 'voice-effects', label: 'Voice Effects', count: 12 },
-  { id: 'language-packs', label: 'Language Packs', count: 8 },
-  { id: 'integrations', label: 'Integrations', count: 15 },
-  { id: 'analytics', label: 'Analytics', count: 7 },
-  { id: 'utilities', label: 'Utilities', count: 5 },
-]
+  { id: "all", label: "All Plugins", count: 47 },
+  { id: "voice-effects", label: "Voice Effects", count: 12 },
+  { id: "language-packs", label: "Language Packs", count: 8 },
+  { id: "integrations", label: "Integrations", count: 15 },
+  { id: "analytics", label: "Analytics", count: 7 },
+  { id: "utilities", label: "Utilities", count: 5 },
+];
 
 const plugins = [
   {
-    id: 'voice-effects-pro',
-    name: 'Voice Effects Pro',
-    description: 'Professional voice effects and filters for enhanced audio production',
-    category: 'voice-effects',
+    id: "voice-effects-pro",
+    name: "Voice Effects Pro",
+    description:
+      "Professional voice effects and filters for enhanced audio production",
+    category: "voice-effects",
     price: 29.99,
     rating: 4.9,
     reviews: 1247,
     downloads: 15600,
-    author: 'AudioTech Solutions',
+    author: "AudioTech Solutions",
     verified: true,
     featured: true,
-    tags: ['effects', 'filters', 'professional'],
-    image: '🎛️',
-    plan: 'premium'
+    tags: ["effects", "filters", "professional"],
+    image: "🎛️",
+    plan: "premium",
   },
   {
-    id: 'multilingual-pack',
-    name: 'Multilingual Voice Pack',
-    description: 'Expand your voice library with 25+ languages and dialects',
-    category: 'language-packs',
+    id: "multilingual-pack",
+    name: "Multilingual Voice Pack",
+    description: "Expand your voice library with 25+ languages and dialects",
+    category: "language-packs",
     price: 19.99,
     rating: 4.8,
     reviews: 892,
     downloads: 12300,
-    author: 'Global Voice Co.',
+    author: "Global Voice Co.",
     verified: true,
     featured: true,
-    tags: ['languages', 'international', 'dialects'],
-    image: '🌍',
-    plan: 'premium'
+    tags: ["languages", "international", "dialects"],
+    image: "🌍",
+    plan: "premium",
   },
   {
-    id: 'slack-integration',
-    name: 'Slack Integration',
-    description: 'Seamlessly integrate voice features into your Slack workspace',
-    category: 'integrations',
+    id: "slack-integration",
+    name: "Slack Integration",
+    description:
+      "Seamlessly integrate voice features into your Slack workspace",
+    category: "integrations",
     price: 0,
     rating: 4.7,
     reviews: 543,
     downloads: 8900,
-    author: 'VoiceTech Hub',
+    author: "VoiceTech Hub",
     verified: true,
     featured: false,
-    tags: ['slack', 'integration', 'productivity'],
-    image: '💬',
-    plan: 'free'
+    tags: ["slack", "integration", "productivity"],
+    image: "💬",
+    plan: "free",
   },
   {
-    id: 'voice-analytics',
-    name: 'Advanced Voice Analytics',
-    description: 'Deep insights into voice usage patterns and performance metrics',
-    category: 'analytics',
+    id: "voice-analytics",
+    name: "Advanced Voice Analytics",
+    description:
+      "Deep insights into voice usage patterns and performance metrics",
+    category: "analytics",
     price: 39.99,
     rating: 4.9,
     reviews: 324,
     downloads: 5600,
-    author: 'DataVoice Inc.',
+    author: "DataVoice Inc.",
     verified: true,
     featured: true,
-    tags: ['analytics', 'insights', 'performance'],
-    image: '📊',
-    plan: 'premium'
+    tags: ["analytics", "insights", "performance"],
+    image: "📊",
+    plan: "premium",
   },
   {
-    id: 'discord-bot',
-    name: 'Discord Voice Bot',
-    description: 'Add voice capabilities to your Discord server',
-    category: 'integrations',
+    id: "discord-bot",
+    name: "Discord Voice Bot",
+    description: "Add voice capabilities to your Discord server",
+    category: "integrations",
     price: 0,
     rating: 4.6,
     reviews: 756,
     downloads: 11200,
-    author: 'Community Developer',
+    author: "Community Developer",
     verified: false,
     featured: false,
-    tags: ['discord', 'bot', 'community'],
-    image: '🤖',
-    plan: 'free'
+    tags: ["discord", "bot", "community"],
+    image: "🤖",
+    plan: "free",
   },
   {
-    id: 'voice-cleaner',
-    name: 'Voice Audio Cleaner',
-    description: 'Remove noise and enhance voice quality automatically',
-    category: 'utilities',
+    id: "voice-cleaner",
+    name: "Voice Audio Cleaner",
+    description: "Remove noise and enhance voice quality automatically",
+    category: "utilities",
     price: 15.99,
     rating: 4.5,
     reviews: 445,
     downloads: 7800,
-    author: 'CleanAudio Labs',
+    author: "CleanAudio Labs",
     verified: true,
     featured: false,
-    tags: ['cleanup', 'enhancement', 'noise-reduction'],
-    image: '🧹',
-    plan: 'basic'
+    tags: ["cleanup", "enhancement", "noise-reduction"],
+    image: "🧹",
+    plan: "basic",
   },
-]
+];
 
 export function MarketplaceSection() {
-  const [selectedCategory, setSelectedCategory] = useState('all')
-  const [searchQuery, setSearchQuery] = useState('')
-  const [sortBy, setSortBy] = useState('featured')
-  const [likedPlugins, setLikedPlugins] = useState<string[]>([])
+  const [selectedCategory, setSelectedCategory] = useState("all");
+  const [searchQuery, setSearchQuery] = useState("");
+  const [sortBy, setSortBy] = useState("featured");
+  const [likedPlugins, setLikedPlugins] = useState<string[]>([]);
 
   const filteredPlugins = plugins
     .filter(plugin => {
-      const matchesCategory = selectedCategory === 'all' || plugin.category === selectedCategory
-      const matchesSearch = plugin.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                           plugin.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                           plugin.tags.some(tag => tag.toLowerCase().includes(searchQuery.toLowerCase()))
-      return matchesCategory && matchesSearch
+      const matchesCategory =
+        selectedCategory === "all" || plugin.category === selectedCategory;
+      const matchesSearch =
+        plugin.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        plugin.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        plugin.tags.some(tag =>
+          tag.toLowerCase().includes(searchQuery.toLowerCase())
+        );
+      return matchesCategory && matchesSearch;
     })
     .sort((a, b) => {
       switch (sortBy) {
-        case 'rating':
-          return b.rating - a.rating
-        case 'downloads':
-          return b.downloads - a.downloads
-        case 'price-low':
-          return a.price - b.price
-        case 'price-high':
-          return b.price - a.price
+        case "rating":
+          return b.rating - a.rating;
+        case "downloads":
+          return b.downloads - a.downloads;
+        case "price-low":
+          return a.price - b.price;
+        case "price-high":
+          return b.price - a.price;
         default:
-          return b.featured ? 1 : -1
+          return b.featured ? 1 : -1;
       }
-    })
+    });
 
   const toggleLike = (pluginId: string) => {
-    setLikedPlugins(prev => 
-      prev.includes(pluginId) 
+    setLikedPlugins(prev =>
+      prev.includes(pluginId)
         ? prev.filter(id => id !== pluginId)
         : [...prev, pluginId]
-    )
-  }
+    );
+  };
 
   return (
     <div className="space-y-8">
       {/* Header */}
       <div className="text-center space-y-4">
-        <h1 className="text-4xl font-bold text-gradient">
-          Plugin Marketplace
-        </h1>
+        <h1 className="text-4xl font-bold text-gradient">Plugin Marketplace</h1>
         <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-          Discover and install plugins to extend your voice technology capabilities
+          Discover and install plugins to extend your voice technology
+          capabilities
         </p>
       </div>
 
@@ -185,13 +197,13 @@ export function MarketplaceSection() {
             placeholder="Search plugins, developers, or tags..."
             className="w-full pl-10 pr-4 py-2 border rounded-lg bg-background"
             value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
+            onChange={e => setSearchQuery(e.target.value)}
           />
         </div>
         <div className="flex gap-2">
           <select
             value={sortBy}
-            onChange={(e) => setSortBy(e.target.value)}
+            onChange={e => setSortBy(e.target.value)}
             className="px-3 py-2 border rounded-lg bg-background"
           >
             <option value="featured">Featured</option>
@@ -209,7 +221,7 @@ export function MarketplaceSection() {
 
       {/* Category Tabs */}
       <div className="flex flex-wrap gap-2">
-        {categories.map((category) => (
+        {categories.map(category => (
           <Button
             key={category.id}
             variant={selectedCategory === category.id ? "default" : "outline"}
@@ -222,7 +234,7 @@ export function MarketplaceSection() {
       </div>
 
       {/* Featured Plugins Banner */}
-      {selectedCategory === 'all' && (
+      {selectedCategory === "all" && (
         <Card className="bg-gradient-to-r from-primary/10 to-purple-500/10 border-primary/20">
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
@@ -246,8 +258,11 @@ export function MarketplaceSection() {
 
       {/* Plugins Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {filteredPlugins.map((plugin) => (
-          <Card key={plugin.id} className="card-hover group cursor-pointer relative">
+        {filteredPlugins.map(plugin => (
+          <Card
+            key={plugin.id}
+            className="card-hover group cursor-pointer relative"
+          >
             {plugin.featured && (
               <div className="absolute top-3 right-3 z-10">
                 <span className="bg-yellow-500 text-white text-xs px-2 py-1 rounded-full font-medium">
@@ -255,29 +270,29 @@ export function MarketplaceSection() {
                 </span>
               </div>
             )}
-            
+
             <CardHeader className="pb-4">
               <div className="flex items-start justify-between">
                 <div className="text-4xl">{plugin.image}</div>
                 <Button
                   variant="ghost"
                   size="sm"
-                  onClick={(e) => {
-                    e.stopPropagation()
-                    toggleLike(plugin.id)
+                  onClick={e => {
+                    e.stopPropagation();
+                    toggleLike(plugin.id);
                   }}
                   className="group-hover:opacity-100 opacity-0 transition-opacity"
                 >
-                  <Heart 
+                  <Heart
                     className={`h-4 w-4 ${
-                      likedPlugins.includes(plugin.id) 
-                        ? 'fill-red-500 text-red-500' 
-                        : 'text-muted-foreground'
-                    }`} 
+                      likedPlugins.includes(plugin.id)
+                        ? "fill-red-500 text-red-500"
+                        : "text-muted-foreground"
+                    }`}
                   />
                 </Button>
               </div>
-              
+
               <div className="space-y-2">
                 <div className="flex items-center space-x-2">
                   <CardTitle className="text-lg">{plugin.name}</CardTitle>
@@ -288,7 +303,7 @@ export function MarketplaceSection() {
                 <CardDescription>{plugin.description}</CardDescription>
               </div>
             </CardHeader>
-            
+
             <CardContent className="space-y-4">
               {/* Author and Price */}
               <div className="flex items-center justify-between">
@@ -297,10 +312,10 @@ export function MarketplaceSection() {
                   <span>{plugin.author}</span>
                 </div>
                 <div className="flex items-center space-x-2">
-                  {plugin.plan === 'premium' && (
+                  {plugin.plan === "premium" && (
                     <Crown className="h-4 w-4 text-yellow-500" />
                   )}
-                  {plugin.plan === 'free' ? (
+                  {plugin.plan === "free" ? (
                     <span className="font-bold text-green-600">Free</span>
                   ) : (
                     <span className="font-bold">${plugin.price}</span>
@@ -313,7 +328,9 @@ export function MarketplaceSection() {
                 <div className="flex items-center space-x-1">
                   <Star className="h-3 w-3 fill-yellow-400 text-yellow-400" />
                   <span>{plugin.rating}</span>
-                  <span className="text-muted-foreground">({plugin.reviews})</span>
+                  <span className="text-muted-foreground">
+                    ({plugin.reviews})
+                  </span>
                 </div>
                 <div className="flex items-center space-x-1 text-muted-foreground">
                   <Download className="h-3 w-3" />
@@ -361,11 +378,16 @@ export function MarketplaceSection() {
       {/* No Results */}
       {filteredPlugins.length === 0 && (
         <div className="text-center py-12">
-          <p className="text-muted-foreground mb-4">No plugins found matching your criteria.</p>
-          <Button variant="ghost" onClick={() => {
-            setSelectedCategory('all')
-            setSearchQuery('')
-          }}>
+          <p className="text-muted-foreground mb-4">
+            No plugins found matching your criteria.
+          </p>
+          <Button
+            variant="ghost"
+            onClick={() => {
+              setSelectedCategory("all");
+              setSearchQuery("");
+            }}
+          >
             Clear filters
           </Button>
         </div>
@@ -395,7 +417,7 @@ export function MarketplaceSection() {
                 </p>
               </div>
             </div>
-            
+
             <div className="flex items-center space-x-3">
               <div className="h-10 w-10 bg-green-500/10 rounded-lg flex items-center justify-center">
                 <Star className="h-5 w-5 text-green-600" />
@@ -417,16 +439,14 @@ export function MarketplaceSection() {
         <Card>
           <CardHeader>
             <CardTitle>Top Developers</CardTitle>
-            <CardDescription>
-              Most successful plugin creators
-            </CardDescription>
+            <CardDescription>Most successful plugin creators</CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
             {[
-              { name: 'AudioTech Solutions', plugins: 12, downloads: '45.2K' },
-              { name: 'Global Voice Co.', plugins: 8, downloads: '38.7K' },
-              { name: 'DataVoice Inc.', plugins: 6, downloads: '22.1K' },
-              { name: 'CleanAudio Labs', plugins: 4, downloads: '19.3K' },
+              { name: "AudioTech Solutions", plugins: 12, downloads: "45.2K" },
+              { name: "Global Voice Co.", plugins: 8, downloads: "38.7K" },
+              { name: "DataVoice Inc.", plugins: 6, downloads: "22.1K" },
+              { name: "CleanAudio Labs", plugins: 4, downloads: "19.3K" },
             ].map((dev, index) => (
               <div key={index} className="flex items-center justify-between">
                 <div className="flex items-center space-x-3">
@@ -449,5 +469,5 @@ export function MarketplaceSection() {
         </Card>
       </div>
     </div>
-  )
+  );
 }

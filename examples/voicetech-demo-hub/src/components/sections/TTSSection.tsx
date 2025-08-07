@@ -1,9 +1,15 @@
-import { useState } from 'react'
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/Card'
-import { Button } from '@/components/ui/Button'
-import { 
-  Volume2, 
-  Play, 
+import { useState } from "react";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/Card";
+import { Button } from "@/components/ui/Button";
+import {
+  Volume2,
+  Play,
   Pause,
   Download,
   Settings,
@@ -12,48 +18,84 @@ import {
   Save,
   Share,
   RefreshCw,
-  Sliders
-} from 'lucide-react'
+  Sliders,
+} from "lucide-react";
 
 const voiceOptions = [
-  { id: 'sarah', name: 'Sarah', gender: 'Female', accent: 'US English', style: 'Professional' },
-  { id: 'james', name: 'James', gender: 'Male', accent: 'UK English', style: 'Conversational' },
-  { id: 'maria', name: 'Maria', gender: 'Female', accent: 'Spanish', style: 'Warm' },
-  { id: 'pierre', name: 'Pierre', gender: 'Male', accent: 'French', style: 'Elegant' },
-  { id: 'hans', name: 'Hans', gender: 'Male', accent: 'German', style: 'Clear' },
-  { id: 'yuki', name: 'Yuki', gender: 'Female', accent: 'Japanese', style: 'Gentle' },
-]
+  {
+    id: "sarah",
+    name: "Sarah",
+    gender: "Female",
+    accent: "US English",
+    style: "Professional",
+  },
+  {
+    id: "james",
+    name: "James",
+    gender: "Male",
+    accent: "UK English",
+    style: "Conversational",
+  },
+  {
+    id: "maria",
+    name: "Maria",
+    gender: "Female",
+    accent: "Spanish",
+    style: "Warm",
+  },
+  {
+    id: "pierre",
+    name: "Pierre",
+    gender: "Male",
+    accent: "French",
+    style: "Elegant",
+  },
+  {
+    id: "hans",
+    name: "Hans",
+    gender: "Male",
+    accent: "German",
+    style: "Clear",
+  },
+  {
+    id: "yuki",
+    name: "Yuki",
+    gender: "Female",
+    accent: "Japanese",
+    style: "Gentle",
+  },
+];
 
 const presetTexts = [
   "Hello! Welcome to our voice technology platform. This is a sample of our text-to-speech capabilities.",
   "The quick brown fox jumps over the lazy dog. This sentence contains every letter of the alphabet.",
   "In a hole in the ground there lived a hobbit. Not a nasty, dirty, wet hole filled with the ends of worms and an oozy smell.",
   "To be or not to be, that is the question. Whether 'tis nobler in the mind to suffer the slings and arrows of outrageous fortune.",
-]
+];
 
 export function TTSSection() {
-  const [selectedVoice, setSelectedVoice] = useState(voiceOptions[0])
-  const [inputText, setInputText] = useState(presetTexts[0])
-  const [isPlaying, setIsPlaying] = useState(false)
+  const [selectedVoice, setSelectedVoice] = useState(voiceOptions[0]);
+  const [inputText, setInputText] = useState(presetTexts[0]);
+  const [isPlaying, setIsPlaying] = useState(false);
   const [settings, setSettings] = useState({
     speed: 1.0,
     pitch: 1.0,
     volume: 1.0,
     emphasis: 0.5,
     pauseLength: 0.5,
-  })
+  });
 
   const handlePlayPause = () => {
-    setIsPlaying(!isPlaying)
+    setIsPlaying(!isPlaying);
     // Simulate audio playback
     if (!isPlaying) {
-      setTimeout(() => setIsPlaying(false), 3000)
+      setTimeout(() => setIsPlaying(false), 3000);
     }
-  }
+  };
 
   const handleSettingChange = (setting: string, value: number) => {
-    setSettings(prev => ({ ...prev, [setting]: value }))
-  }
+    setSettings(prev => ({ ...prev, [setting]: value }));
+  };
 
   return (
     <div className="space-y-8">
@@ -63,12 +105,12 @@ export function TTSSection() {
           Text-to-Speech Customization
         </h1>
         <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-          Create natural-sounding speech with advanced voice customization options
+          Create natural-sounding speech with advanced voice customization
+          options
         </p>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        
         {/* Text Input & Controls */}
         <Card className="lg:col-span-2">
           <CardHeader>
@@ -81,18 +123,19 @@ export function TTSSection() {
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-6">
-            
             {/* Text Area */}
             <div className="space-y-3">
               <label className="text-sm font-medium">Text to Speech</label>
               <textarea
                 value={inputText}
-                onChange={(e) => setInputText(e.target.value)}
+                onChange={e => setInputText(e.target.value)}
                 className="w-full h-32 p-3 border rounded-lg resize-none focus:ring-2 focus:ring-primary/20 focus:border-primary"
                 placeholder="Enter the text you want to convert to speech..."
               />
               <div className="flex flex-wrap gap-2">
-                <span className="text-xs text-muted-foreground">Quick presets:</span>
+                <span className="text-xs text-muted-foreground">
+                  Quick presets:
+                </span>
                 {presetTexts.map((preset, index) => (
                   <Button
                     key={index}
@@ -115,9 +158,13 @@ export function TTSSection() {
                 variant={isPlaying ? "outline" : "default"}
                 className="h-12 w-12 rounded-full"
               >
-                {isPlaying ? <Pause className="h-5 w-5" /> : <Play className="h-5 w-5" />}
+                {isPlaying ? (
+                  <Pause className="h-5 w-5" />
+                ) : (
+                  <Play className="h-5 w-5" />
+                )}
               </Button>
-              
+
               {/* Waveform Visualization */}
               <div className="flex-1 h-12 bg-background rounded-lg flex items-center justify-center">
                 <div className="flex items-center space-x-1">
@@ -125,11 +172,11 @@ export function TTSSection() {
                     <div
                       key={i}
                       className={`w-1 bg-primary rounded-full transition-all duration-200 ${
-                        isPlaying ? 'animate-pulse' : ''
+                        isPlaying ? "animate-pulse" : ""
                       }`}
                       style={{
                         height: `${Math.random() * 20 + 10}px`,
-                        animationDelay: `${i * 100}ms`
+                        animationDelay: `${i * 100}ms`,
                       }}
                     />
                   ))}
@@ -158,19 +205,50 @@ export function TTSSection() {
                   Reset
                 </Button>
               </div>
-              
+
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {[
-                  { key: 'speed', label: 'Speed', min: 0.5, max: 2.0, step: 0.1, unit: 'x' },
-                  { key: 'pitch', label: 'Pitch', min: 0.5, max: 2.0, step: 0.1, unit: 'x' },
-                  { key: 'volume', label: 'Volume', min: 0.1, max: 1.5, step: 0.1, unit: '' },
-                  { key: 'emphasis', label: 'Emphasis', min: 0.0, max: 1.0, step: 0.1, unit: '' },
-                ].map((param) => (
+                  {
+                    key: "speed",
+                    label: "Speed",
+                    min: 0.5,
+                    max: 2.0,
+                    step: 0.1,
+                    unit: "x",
+                  },
+                  {
+                    key: "pitch",
+                    label: "Pitch",
+                    min: 0.5,
+                    max: 2.0,
+                    step: 0.1,
+                    unit: "x",
+                  },
+                  {
+                    key: "volume",
+                    label: "Volume",
+                    min: 0.1,
+                    max: 1.5,
+                    step: 0.1,
+                    unit: "",
+                  },
+                  {
+                    key: "emphasis",
+                    label: "Emphasis",
+                    min: 0.0,
+                    max: 1.0,
+                    step: 0.1,
+                    unit: "",
+                  },
+                ].map(param => (
                   <div key={param.key} className="space-y-2">
                     <div className="flex items-center justify-between">
-                      <label className="text-sm font-medium">{param.label}</label>
+                      <label className="text-sm font-medium">
+                        {param.label}
+                      </label>
                       <span className="text-sm text-muted-foreground">
-                        {settings[param.key as keyof typeof settings]}{param.unit}
+                        {settings[param.key as keyof typeof settings]}
+                        {param.unit}
                       </span>
                     </div>
                     <input
@@ -179,7 +257,12 @@ export function TTSSection() {
                       max={param.max}
                       step={param.step}
                       value={settings[param.key as keyof typeof settings]}
-                      onChange={(e) => handleSettingChange(param.key, parseFloat(e.target.value))}
+                      onChange={e =>
+                        handleSettingChange(
+                          param.key,
+                          parseFloat(e.target.value)
+                        )
+                      }
                       className="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer"
                     />
                   </div>
@@ -202,27 +285,29 @@ export function TTSSection() {
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
-              {voiceOptions.map((voice) => (
+              {voiceOptions.map(voice => (
                 <div
                   key={voice.id}
                   onClick={() => setSelectedVoice(voice)}
                   className={`p-3 border rounded-lg cursor-pointer transition-all ${
                     selectedVoice.id === voice.id
-                      ? 'border-primary bg-primary/5'
-                      : 'border-muted hover:border-primary/50'
+                      ? "border-primary bg-primary/5"
+                      : "border-muted hover:border-primary/50"
                   }`}
                 >
                   <div className="flex items-center justify-between">
                     <div>
                       <h4 className="font-medium">{voice.name}</h4>
-                      <p className="text-xs text-muted-foreground">{voice.gender} • {voice.accent}</p>
+                      <p className="text-xs text-muted-foreground">
+                        {voice.gender} • {voice.accent}
+                      </p>
                       <p className="text-xs text-primary">{voice.style}</p>
                     </div>
                     <Button
                       variant="ghost"
                       size="sm"
-                      onClick={(e) => {
-                        e.stopPropagation()
+                      onClick={e => {
+                        e.stopPropagation();
                         // Play voice sample
                       }}
                     >
@@ -272,7 +357,10 @@ export function TTSSection() {
                 <span className="font-bold">156</span>
               </div>
               <div className="w-full bg-gray-200 rounded-full h-2 mt-4">
-                <div className="bg-primary h-2 rounded-full" style={{ width: '65%' }}></div>
+                <div
+                  className="bg-primary h-2 rounded-full"
+                  style={{ width: "65%" }}
+                ></div>
               </div>
               <p className="text-xs text-muted-foreground text-center">
                 65% of monthly quota used
@@ -313,7 +401,7 @@ const response = await fetch('/api/tts', {
 const audioBlob = await response.blob();`}</pre>
               </div>
             </div>
-            
+
             <div className="space-y-4">
               <h4 className="font-semibold">Configuration</h4>
               <div className="bg-muted p-4 rounded-lg font-mono text-sm">
@@ -333,5 +421,5 @@ const audioBlob = await response.blob();`}</pre>
         </CardContent>
       </Card>
     </div>
-  )
+  );
 }
