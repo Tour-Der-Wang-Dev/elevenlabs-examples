@@ -1,4 +1,4 @@
-import { Play, Mic, Waveform, Zap, Users, Shield } from 'lucide-react';
+import { Play, Mic, AudioWaveform, Zap, Users, Shield } from 'lucide-react';
 import { motion } from 'framer-motion';
 
 const features = [
@@ -9,7 +9,7 @@ const features = [
     color: 'from-blue-500 to-cyan-500',
   },
   {
-    icon: Waveform,
+    icon: AudioWaveform,
     title: 'Voice Cloning',
     description: 'Create custom voice models that sound exactly like you or your brand.',
     color: 'from-purple-500 to-pink-500',
