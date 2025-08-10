@@ -1,6 +1,12 @@
 {
   "name": "elevenlabs-examples",
+  "version": "1.0.0",
+  "description": "Collection of ElevenLabs API examples and demos showcasing AI audio applications",
   "private": true,
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/elevenlabs/elevenlabs-examples"
+  },
   "scripts": {
     "dev": "cd examples/conversational-ai/nextjs && npm run dev",
     "dev:convai": "cd examples/conversational-ai/nextjs && npm run dev",
