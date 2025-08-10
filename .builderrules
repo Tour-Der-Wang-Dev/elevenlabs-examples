@@ -1,0 +1,93 @@
+# Project Name: AI Audio Showcase Platform
+
+## Description
+A platform showcasing demos and projects utilizing the ElevenLabs API for building next-generation AI audio applications, providing developers with resources and inspiration for integrating AI audio features.
+
+## Primary Goals
+- Showcase innovative uses of the ElevenLabs API
+- Enable developers to explore text-to-speech and dubbed content tools
+- Provide resources and documentation for developing conversational applications
+- Implement a freemium SaaS model for monetization
+- Introduce advanced features to enhance user experience and provide additional value to subscribers
+
+----------------------------------------------------
+
+## Tech Stack & Environment
+
+**Frontend:** Vite + React + TypeScript + Tailwind CSS
+
+**Backend:** Supabase (PostgreSQL + Auth)
+
+**Target Platform:** Single-Page Application
+
+**Framework Versions & Config:** Latest stable versions
+
+----------------------------------------------------
+
+## Requirements & Features
+
+### Core Features:
+- Integration with ElevenLabs API for text-to-speech and dubbing
+- Demo and project browsing and playback
+- Access to API documentation and resources
+- Custom Voice Creation: Allow users to create and customize their own AI voices
+- Advanced Analytics: Provide detailed analytics on audio usage, user engagement, and API interactions
+- Collaboration Tools: Enable teams to collaborate on projects with shared access and editing capabilities
+- Enhanced Security: Implement advanced security measures for data protection and user privacy
+- Priority Support: Offer premium users access to priority customer support and dedicated account managers
+
+### User Flows
+- Users can browse and play demos to explore AI audio capabilities
+- Users can access API documentation to understand integration possibilities
+- Users can create and customize AI voices
+- Users can view detailed analytics and reports on their usage
+- Teams can share and edit projects collaboratively
+- Administrators can manage content and user permissions
+
+### Business Rules
+- Freemium model: Basic access is free, with advanced features requiring subscription
+- Different user roles with specific permissions (Standard Users, Premium Users, Administrators)
+- Premium tier subscribers have access to additional features like custom voice creation and priority support
+
+----------------------------------------------------
+
+## UI/UX Design
+
+### Layout
+- Responsive grid layout for showcasing projects and demos
+- Sidebar navigation for easy access to different sections
+
+### Look & Feel
+- Modern and clean design with emphasis on audio player functionality
+- Consistent color scheme to highlight different user roles and features
+
+### Pages
+- Home Page showcasing featured demos
+- Projects Page with a list of all available projects
+- Documentation Page with API integration guides
+- Account Management Page for user profile and subscription settings
+- Analytics Dashboard for viewing usage statistics
+- Custom Voice Page for voice creation and customization
+
+### Components
+- Audio Player for demo playback
+- Project Cards for showcasing individual projects
+- Subscription Modal for upgrading user access
+- Analytics Graphs for data visualization
+
+----------------------------------------------------
+
+## Data Model & Supabase Setup
+
+### Database Schema
+- Users Table with roles and subscription status
+- Projects Table with details and audio file references
+- API Usage Logs for tracking interactions
+- Voice Configurations Table for storing custom voice settings
+
+### Row-Level Security
+Enabled by default
+
+### Auth Requirements
+- Email and password authentication
+- OAuth support for quicker sign-ups
