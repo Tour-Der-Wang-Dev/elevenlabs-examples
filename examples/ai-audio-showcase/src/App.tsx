@@ -1,12 +1,12 @@
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-import { Layout } from './components/Layout';
-import { HomePage } from './pages/HomePage';
-import { ProjectsPage } from './pages/ProjectsPage';
-import { DocumentationPage } from './pages/DocumentationPage';
-import { CustomVoicePage } from './pages/CustomVoicePage';
-import { AnalyticsPage } from './pages/AnalyticsPage';
-import { AccountPage } from './pages/AccountPage';
-import './index.css';
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import { Layout } from "./components/Layout";
+import { HomePage } from "./pages/HomePage";
+import { ProjectsPage } from "./pages/ProjectsPage";
+import { DocumentationPage } from "./pages/DocumentationPage";
+import { CustomVoicePage } from "./pages/CustomVoicePage";
+import { AnalyticsPage } from "./pages/AnalyticsPage";
+import { AccountPage } from "./pages/AccountPage";
+import "./index.css";
 
 function App() {
   return (

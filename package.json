@@ -11,7 +11,7 @@
     "dev": "cd examples/ai-audio-showcase && npm run dev",
     "dev:showcase": "cd examples/ai-audio-showcase && npm run dev",
     "dev:convai": "cd examples/conversational-ai/nextjs && npm run dev",
-    "dev:audio-native": "cd examples/audio-native/nextjs-sticky-player && npm run dev", 
+    "dev:audio-native": "cd examples/audio-native/nextjs-sticky-player && npm run dev",
     "dev:screenshot-sfx": "cd examples/sound-effects/screenshot-to-sfx && npm run dev",
     "dev:video-sfx": "cd examples/sound-effects/video-to-sfx && npm run dev",
     "dev:x-to-voice": "cd examples/text-to-voice/x-to-voice && npm run dev",

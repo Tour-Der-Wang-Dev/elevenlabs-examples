@@ -20,26 +20,28 @@ The repository is currently running the Conversational AI example. To access it:
 
 ## 📋 Available Examples
 
-| Example | Command | Description |
-|---------|---------|-------------|
-| **Conversational AI** ⭐ | `npm run dev:convai` | Real-time voice conversations (Currently Running) |
-| Audio Native Player | `npm run dev:audio-native` | React text-to-speech integration |
-| Screenshot to SFX | `npm run dev:screenshot-sfx` | Generate sound effects from images |
-| Video to SFX | `npm run dev:video-sfx` | Create audio from video content |
-| X to Voice | `npm run dev:x-to-voice` | Convert text to natural voice |
-| Talk to Santa | `npm run dev:santa` | Holiday-themed conversational AI |
+| Example                  | Command                      | Description                                       |
+| ------------------------ | ---------------------------- | ------------------------------------------------- |
+| **Conversational AI** ⭐ | `npm run dev:convai`         | Real-time voice conversations (Currently Running) |
+| Audio Native Player      | `npm run dev:audio-native`   | React text-to-speech integration                  |
+| Screenshot to SFX        | `npm run dev:screenshot-sfx` | Generate sound effects from images                |
+| Video to SFX             | `npm run dev:video-sfx`      | Create audio from video content                   |
+| X to Voice               | `npm run dev:x-to-voice`     | Convert text to natural voice                     |
+| Talk to Santa            | `npm run dev:santa`          | Holiday-themed conversational AI                  |
 
 ## 🔑 Environment Setup
 
 Most examples require ElevenLabs API credentials:
 
 1. **Copy environment file**:
+
    ```bash
    cd examples/conversational-ai/nextjs
    cp .env.example .env
    ```
 
 2. **Add your credentials**:
+
    ```bash
    ELEVENLABS_API_KEY="your_api_key_here"
    AGENT_ID="your_agent_id_here"  # For conversational AI
@@ -56,6 +58,7 @@ To run a different example:
 3. **Start new example**: `npm run dev:example-name`
 
 Example:
+
 ```bash
 npm run install:audio-native
 npm run dev:audio-native

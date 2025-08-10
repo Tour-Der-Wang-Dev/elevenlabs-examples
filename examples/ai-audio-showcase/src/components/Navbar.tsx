@@ -1,5 +1,5 @@
-import { Menu, Bell, User, Search } from 'lucide-react';
-import { getConfig } from '../types/env';
+import { Menu, Bell, User, Search } from "lucide-react";
+import { getConfig } from "../types/env";
 
 interface NavbarProps {
   onMenuClick: () => void;
@@ -20,7 +20,7 @@ export function Navbar({ onMenuClick }: NavbarProps) {
             >
               <Menu className="h-6 w-6" />
             </button>
-            
+
             <div className="flex-shrink-0 lg:ml-0 ml-4">
               <h1 className="text-xl font-display font-bold text-gradient">
                 {config.app.name}
@@ -48,13 +48,15 @@ export function Navbar({ onMenuClick }: NavbarProps) {
               <Bell className="h-5 w-5" />
               <span className="absolute top-1 right-1 h-2 w-2 bg-accent-500 rounded-full"></span>
             </button>
-            
+
             <div className="relative">
               <button className="flex items-center space-x-2 p-2 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors">
                 <div className="h-8 w-8 bg-gradient-to-r from-primary-500 to-accent-500 rounded-full flex items-center justify-center">
                   <User className="h-5 w-5 text-white" />
                 </div>
-                <span className="hidden sm:block text-sm font-medium">Account</span>
+                <span className="hidden sm:block text-sm font-medium">
+                  Account
+                </span>
               </button>
             </div>
           </div>

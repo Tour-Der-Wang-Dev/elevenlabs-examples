@@ -5,6 +5,7 @@ A modern, full-featured platform showcasing ElevenLabs AI audio capabilities. Bu
 ## 🚀 Features
 
 ### Core Features ✅
+
 - **Modern UI/UX**: Beautiful, responsive design with Tailwind CSS
 - **Project Management**: Create, manage, and showcase audio projects
 - **Interactive Audio Player**: Built-in audio player with waveform visualization
@@ -13,6 +14,7 @@ A modern, full-featured platform showcasing ElevenLabs AI audio capabilities. Bu
 - **Custom Voice Creation**: Build and train custom voice models (Premium)
 
 ### Advanced Features 🚧
+
 - **Team Collaboration**: Share projects and work together
 - **Subscription Management**: Freemium model with Stripe integration
 - **Advanced Security**: Role-based access control and encryption
@@ -32,22 +34,26 @@ A modern, full-featured platform showcasing ElevenLabs AI audio capabilities. Bu
 ## 📦 Installation
 
 1. **Clone the repository**:
+
    ```bash
    git clone <repository-url>
    cd examples/ai-audio-showcase
    ```
 
 2. **Install dependencies**:
+
    ```bash
    npm install
    ```
 
 3. **Set up environment variables**:
+
    ```bash
    cp .env.example .env
    ```
 
 4. **Configure your environment variables**:
+
    ```env
    VITE_ELEVENLABS_API_KEY=your_elevenlabs_api_key
    VITE_SUPABASE_URL=your_supabase_project_url
@@ -91,18 +97,21 @@ src/
 The platform uses a custom design system built on Tailwind CSS:
 
 ### Colors
+
 - **Primary**: Indigo/Purple gradient
-- **Accent**: Orange/Amber gradient  
+- **Accent**: Orange/Amber gradient
 - **Success**: Green tones
 - **Neutral**: Slate grays
 
 ### Components
+
 - **Buttons**: Primary, secondary, accent variants
 - **Cards**: Soft shadows with hover effects
 - **Forms**: Clean inputs with focus states
 - **Navigation**: Glass morphism navbar and sidebar
 
 ### Animations
+
 - **Framer Motion**: Page transitions and micro-interactions
 - **CSS Animations**: Waveform visualizations and loading states
 - **Hover Effects**: Scale and shadow transformations
@@ -110,26 +119,29 @@ The platform uses a custom design system built on Tailwind CSS:
 ## 🔑 API Integration
 
 ### ElevenLabs API
+
 The platform integrates with ElevenLabs for:
+
 - Text-to-speech conversion
 - Voice cloning and customization
 - Streaming audio generation
 - Voice model management
 
 ### Usage Example
+
 ```typescript
-import { getConfig } from './types/env';
+import { getConfig } from "./types/env";
 
 const config = getConfig();
 const response = await fetch(`${config.elevenlabs.apiUrl}/v1/text-to-speech`, {
-  method: 'POST',
+  method: "POST",
   headers: {
-    'Authorization': `Bearer ${config.elevenlabs.apiKey}`,
-    'Content-Type': 'application/json',
+    Authorization: `Bearer ${config.elevenlabs.apiKey}`,
+    "Content-Type": "application/json",
   },
   body: JSON.stringify({
-    text: 'Hello, world!',
-    voice_id: 'voice_id_here',
+    text: "Hello, world!",
+    voice_id: "voice_id_here",
   }),
 });
 ```
@@ -157,11 +169,13 @@ See `docs/database-schema.sql` for the complete schema.
 ## 🚀 Deployment
 
 ### Vercel (Recommended)
+
 1. Connect your GitHub repository to Vercel
 2. Configure environment variables in Vercel dashboard
 3. Deploy automatically on push to main branch
 
 ### Manual Deployment
+
 1. Build the project:
    ```bash
    npm run build
@@ -171,11 +185,13 @@ See `docs/database-schema.sql` for the complete schema.
 ## 📚 Documentation
 
 ### Getting Started
+
 - [ElevenLabs API Documentation](https://elevenlabs.io/docs/api-reference/getting-started)
 - [Supabase Documentation](https://supabase.com/docs)
 - [React Router Documentation](https://reactrouter.com/en/main)
 
 ### Development
+
 - [Tailwind CSS](https://tailwindcss.com/docs)
 - [Framer Motion](https://www.framer.com/motion/)
 - [React Hook Form](https://react-hook-form.com/)
@@ -202,24 +218,28 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 ## 🔮 Roadmap
 
 ### Phase 1 ✅
+
 - [x] Project setup and basic UI
 - [x] Navigation and routing
 - [x] Supabase integration
 - [x] Environment configuration
 
 ### Phase 2 🚧
+
 - [ ] ElevenLabs API integration
 - [ ] Audio player functionality
 - [ ] Project CRUD operations
 - [ ] User authentication
 
 ### Phase 3 📅
+
 - [ ] Custom voice creation
 - [ ] Analytics dashboard
 - [ ] Team collaboration
 - [ ] Subscription management
 
 ### Phase 4 🔮
+
 - [ ] Real-time features
 - [ ] Advanced security
 - [ ] Mobile app

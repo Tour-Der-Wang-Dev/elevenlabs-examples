@@ -1,11 +1,15 @@
-import { User, Key, CreditCard, Bell, Shield, Crown } from 'lucide-react';
+import { User, Key, CreditCard, Bell, Shield, Crown } from "lucide-react";
 
 export function AccountPage() {
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="text-3xl font-display font-bold text-slate-900">Account Settings</h1>
-        <p className="text-slate-600 mt-2">Manage your profile and preferences</p>
+        <h1 className="text-3xl font-display font-bold text-slate-900">
+          Account Settings
+        </h1>
+        <p className="text-slate-600 mt-2">
+          Manage your profile and preferences
+        </p>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
@@ -15,7 +19,9 @@ export function AccountPage() {
               <div className="w-24 h-24 bg-gradient-to-r from-primary-500 to-accent-500 rounded-full flex items-center justify-center mx-auto mb-4">
                 <User className="h-12 w-12 text-white" />
               </div>
-              <h3 className="text-xl font-semibold text-slate-900 mb-2">John Doe</h3>
+              <h3 className="text-xl font-semibold text-slate-900 mb-2">
+                John Doe
+              </h3>
               <p className="text-slate-600 mb-4">john.doe@example.com</p>
               <div className="flex items-center justify-center space-x-2 mb-4">
                 <span className="bg-primary-100 text-primary-700 px-3 py-1 rounded-full text-sm font-medium">
@@ -35,7 +41,9 @@ export function AccountPage() {
             <div className="card-header">
               <div className="flex items-center space-x-2">
                 <User className="h-5 w-5 text-primary-600" />
-                <h3 className="font-semibold text-slate-900">Profile Information</h3>
+                <h3 className="font-semibold text-slate-900">
+                  Profile Information
+                </h3>
               </div>
             </div>
             <div className="card-body space-y-4">
@@ -57,7 +65,11 @@ export function AccountPage() {
                 <label className="block text-sm font-medium text-slate-700 mb-2">
                   Email Address
                 </label>
-                <input type="email" className="input" defaultValue="john.doe@example.com" />
+                <input
+                  type="email"
+                  className="input"
+                  defaultValue="john.doe@example.com"
+                />
               </div>
               <button className="btn-primary">Save Changes</button>
             </div>
@@ -78,7 +90,9 @@ export function AccountPage() {
                 <div className="flex items-center justify-between p-3 bg-slate-50 rounded-lg">
                   <div>
                     <p className="font-medium text-slate-900">Production Key</p>
-                    <p className="text-sm text-slate-600">el_***************************</p>
+                    <p className="text-sm text-slate-600">
+                      el_***************************
+                    </p>
                   </div>
                   <button className="btn-secondary text-sm">Regenerate</button>
                 </div>
@@ -92,22 +106,26 @@ export function AccountPage() {
               <div className="card-header">
                 <div className="flex items-center space-x-2">
                   <Bell className="h-5 w-5 text-primary-600" />
-                  <h3 className="font-semibold text-slate-900">Notifications</h3>
+                  <h3 className="font-semibold text-slate-900">
+                    Notifications
+                  </h3>
                 </div>
               </div>
               <div className="card-body space-y-3">
                 {[
-                  { label: 'Email notifications', checked: true },
-                  { label: 'Usage alerts', checked: true },
-                  { label: 'Product updates', checked: false },
-                ].map((setting) => (
+                  { label: "Email notifications", checked: true },
+                  { label: "Usage alerts", checked: true },
+                  { label: "Product updates", checked: false },
+                ].map(setting => (
                   <label key={setting.label} className="flex items-center">
-                    <input 
-                      type="checkbox" 
+                    <input
+                      type="checkbox"
                       defaultChecked={setting.checked}
                       className="rounded border-slate-300 text-primary-600 focus:ring-primary-500"
                     />
-                    <span className="ml-3 text-sm text-slate-700">{setting.label}</span>
+                    <span className="ml-3 text-sm text-slate-700">
+                      {setting.label}
+                    </span>
                   </label>
                 ))}
               </div>
