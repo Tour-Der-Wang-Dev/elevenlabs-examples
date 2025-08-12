@@ -32,12 +32,14 @@ async function getSignedUrl(): Promise<string> {
   try {
     console.log("🔄 Requesting signed URL...");
     const response = await fetch("/api/signed-url");
-    
+
     if (!response.ok) {
       const errorData: ApiError = await response.json();
-      throw new Error(`API Error (${response.status}): ${errorData.error}${errorData.details ? ` - ${errorData.details}` : ''}`);
+      throw new Error(
+        `API Error (${response.status}): ${errorData.error}${errorData.details ? ` - ${errorData.details}` : ""}`
+      );
     }
-    
+
     const data: SignedUrlResponse = await response.json();
     console.log("✅ Signed URL received for agent:", data.agentId);
     return data.signedUrl;
@@ -61,12 +63,12 @@ export function ConvAI() {
       console.log("🔌 Conversation disconnected");
       setIsConnecting(false);
     },
-    onError: (error) => {
+    onError: error => {
       console.error("❌ Conversation error:", error);
       setError(error?.message || "An error occurred during the conversation");
       setIsConnecting(false);
     },
-    onMessage: (message) => {
+    onMessage: message => {
       console.log("💬 Message received:", message);
     },
   });
@@ -75,10 +77,10 @@ export function ConvAI() {
     try {
       setError(null);
       setIsConnecting(true);
-      
+
       console.log("🎤 Requesting microphone permission...");
       const hasPermission = await requestMicrophonePermission();
-      
+
       if (!hasPermission) {
         setError("Microphone permission is required for voice conversation");
         setIsConnecting(false);
@@ -87,14 +89,14 @@ export function ConvAI() {
 
       console.log("🔗 Getting signed URL...");
       const signedUrl = await getSignedUrl();
-      
+
       console.log("🚀 Starting conversation session...");
       const conversationId = await conversation.startSession({ signedUrl });
       console.log("✅ Conversation started with ID:", conversationId);
-      
     } catch (error) {
       console.error("❌ Failed to start conversation:", error);
-      const errorMessage = error instanceof Error ? error.message : "Unknown error occurred";
+      const errorMessage =
+        error instanceof Error ? error.message : "Unknown error occurred";
       setError(errorMessage);
       setIsConnecting(false);
     }
@@ -108,7 +110,9 @@ export function ConvAI() {
       setError(null);
     } catch (error) {
       console.error("❌ Error ending conversation:", error);
-      setError(error instanceof Error ? error.message : "Failed to end conversation");
+      setError(
+        error instanceof Error ? error.message : "Failed to end conversation"
+      );
     }
   }, [conversation]);
 
@@ -121,13 +125,13 @@ export function ConvAI() {
         <CardContent>
           <CardHeader>
             <CardTitle className="text-center">
-              {isConnecting ? (
-                "Connecting..."
-              ) : isConnected ? (
-                conversation.isSpeaking ? "Agent is speaking" : "Agent is listening"
-              ) : (
-                "Disconnected"
-              )}
+              {isConnecting
+                ? "Connecting..."
+                : isConnected
+                  ? conversation.isSpeaking
+                    ? "Agent is speaking"
+                    : "Agent is listening"
+                  : "Disconnected"}
             </CardTitle>
             {error && (
               <div className="text-sm text-red-600 text-center mt-2 p-2 bg-red-50 rounded-md">
@@ -135,7 +139,7 @@ export function ConvAI() {
               </div>
             )}
           </CardHeader>
-          
+
           <div className="flex flex-col gap-y-4 text-center">
             <div
               className={cn(
@@ -143,8 +147,8 @@ export function ConvAI() {
                 isConnected && conversation.isSpeaking
                   ? "orb-active animate-orb"
                   : isConnected
-                  ? "animate-orb-slow orb-inactive"
-                  : "orb-inactive"
+                    ? "animate-orb-slow orb-inactive"
+                    : "orb-inactive"
               )}
               role="img"
               aria-label={
@@ -166,7 +170,7 @@ export function ConvAI() {
             >
               {isConnecting ? "Connecting..." : "Start conversation"}
             </Button>
-            
+
             <Button
               variant="outline"
               className="rounded-full"
